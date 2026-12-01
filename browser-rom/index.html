@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>流固耦合 ROM 工作台</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header><h1 id="pipe-title">ROM 单管 · 流固耦合</h1><span id="model-source">liantiao 参考案例 · ITHACA-FV / pyMOR</span><a id="back-to-network" href="/demo/">返回管网总览</a></header>
+  <main>
+    <aside>
+      <form id="case">
+        <h2>计算工况</h2>
+        <p id="pipe-note" class="secondary" hidden>本管段采用独立网格和示例材料参数。</p>
+        <label for="entry-mode">入口参数类型</label>
+        <select id="entry-mode"><option value="velocity">入口流速 (m/s)</option><option value="flow">体积流量 (L/min)</option></select>
+        <label id="entry-label" for="velocity">入口流速 (m/s)</label>
+        <input id="velocity" type="number" min="1" max="5" step="any" value="3" required>
+        <label>入口内径 (mm)<input id="diameter" type="number" min="0.001" step="any" value="100" required></label>
+        <p id="conversion" class="secondary"></p>
+        <p class="secondary">入口内径用于流量换算。模型入口速度范围 1–5 m/s。</p>
+        <label>工作基准压力 (MPa)<input id="pressure" type="number" step="any" value="10" required></label>
+        <button id="run" class="primary" type="submit">计算工况</button>
+      </form>
+      <p id="status" role="status" aria-live="polite">等待计算</p>
+      <details class="advanced-options">
+        <summary>色标与结果共享</summary>
+        <div class="advanced-content">
+          <form id="range">
+            <h2>固定色标工况范围</h2>
+            <div class="pair">
+              <label>速度最小 (m/s)<input id="umin" type="number" min="1" max="5" value="1" step="any" required></label>
+              <label>速度最大 (m/s)<input id="umax" type="number" min="1" max="5" value="5" step="any" required></label>
+              <label>基准压力最小 (MPa)<input id="pmin" type="number" value="10" step="any" required></label>
+              <label>基准压力最大 (MPa)<input id="pmax" type="number" value="10" step="any" required></label>
+            </div>
+            <button id="apply" type="submit">应用色标范围</button>
+            <p id="range-label" class="secondary">首次计算时应用</p>
+          </form>
+          <button id="publish" type="button" disabled>将本次工况提供给 VTK / Java</button>
+          <p id="publish-status" class="secondary" aria-live="polite"></p>
+        </div>
+      </details>
+    </aside>
+    <section class="results" aria-label="计算结果">
+      <div class="summary">
+        <div><span>最大位移模量</span><b id="peak-u">—</b><small> mm</small></div>
+        <div><span>最大 Von Mises</span><b id="peak-vm">—</b><small> MPa</small></div>
+        <div><span>当前结果</span><b id="computed">—</b></div>
+      </div>
+      <nav class="view-nav" aria-label="单管视图">
+        <button type="button" data-rom-view="overview" aria-pressed="true">内外对照</button>
+        <button type="button" data-rom-view="interior" aria-pressed="false">管内流体</button>
+        <button type="button" data-rom-view="exterior" aria-pressed="false">管外结构</button>
+        <button type="button" data-rom-view="section" aria-pressed="false">三维切面</button>
+      </nav>
+      <div class="panels" id="surface-panels">
+        <article id="interior-panel" aria-label="流体压力云图">
+          <div class="toolbar"><h2>流体相对压力</h2><button type="button" id="reset-fluid">重置视角</button></div>
+          <form id="fluid-scale" class="scale-options" aria-label="流体色标">
+            <label>流体色标<select id="fluid-scale-mode"><option value="box">工况范围</option><option value="manual">固定数值</option><option value="auto">当前结果自动</option></select></label>
+            <label hidden>流体色标最小值<input id="fluid-scale-min" type="number" step="any"></label>
+            <label hidden>流体色标最大值<input id="fluid-scale-max" type="number" step="any"></label>
+            <button id="fluid-scale-apply" hidden type="submit">应用</button>
+            <button id="fluid-scale-reset" type="button">恢复原版范围</button>
+            <span id="fluid-scale-error" class="scale-error" aria-live="polite"></span>
+          </form>
+          <canvas id="fluid" aria-label="管内流体域边界相对压力三维云图"></canvas>
+          <div id="fluid-legend" class="legend"><span>—</span><i></i><span>—</span><b>Pa</b></div>
+        </article>
+        <article id="exterior-panel" aria-label="结构响应云图">
+          <div class="toolbar"><h2>结构响应</h2><button type="button" id="reset-solid">重置视角</button></div>
+          <div class="fields">
+            <label>物理量<select id="field"><option value="vonMisesSurface">Von Mises（外表面）</option><option value="displacement">位移模量 / 变形</option><option value="vonMises">Von Mises（积分点）</option><option value="stress">应力分量</option><option value="strain">应变分量</option></select></label>
+            <label id="component-label" hidden>分量<select id="component"></select></label>
+            <label id="exaggeration-label">形变倍数<input id="exaggeration" type="number" min="0" max="10000" step="10" value="1500"></label>
+          </div>
+          <form id="solid-scale" class="scale-options" aria-label="结构色标">
+            <label>结构色标<select id="solid-scale-mode"><option value="box">工况范围</option><option value="manual">固定数值</option><option value="auto">当前结果自动</option></select></label>
+            <label hidden>结构色标最小值<input id="solid-scale-min" type="number" step="any"></label>
+            <label hidden>结构色标最大值<input id="solid-scale-max" type="number" step="any"></label>
+            <button id="solid-scale-apply" hidden type="submit">应用</button>
+            <button id="solid-scale-reset" type="button">恢复原版范围</button>
+            <span id="solid-scale-error" class="scale-error" aria-live="polite"></span>
+          </form>
+          <canvas id="solid" aria-label="结构变形或积分点响应三维视图"></canvas>
+          <div id="solid-legend" class="legend"><span>—</span><i></i><span>—</span><b>MPa</b></div>
+          <p id="solid-location" class="secondary">未变形外表面 · 单元内积分点最大值</p>
+        </article>
+      </div>
+      <p id="surface-help" class="secondary">拖动旋转 · 滚轮缩放 · 右键拖动平移</p>
+      <article id="section-panel" hidden aria-labelledby="section-title">
+        <div class="toolbar"><h2 id="section-title">体网格切面</h2><span class="secondary" id="section-coordinate-system"></span></div>
+        <div class="fields section-controls">
+          <label>显示<select id="section-domain"><option value="fluid">管内 · 流体相对压力</option><option value="solid">管壁 · Von Mises</option></select></label>
+          <label>垂直于<select id="section-axis"><option value="x">X 轴</option><option value="y">Y 轴</option><option value="z">Z 轴</option></select></label>
+          <div class="section-location">
+            <div><label for="section-location">切面位置</label> <output id="section-position" for="section-location">50%</output></div>
+            <input id="section-location" type="range" min="0" max="100" step="0.1" value="50">
+          </div>
+        </div>
+        <div id="section-legend" class="legend" aria-label="切面固定色标"><span>—</span><i></i><span>—</span><b>Pa</b></div>
+        <p id="section-stat" class="secondary" role="status">点击「计算工况」加载真实切面。</p>
+        <div class="section-views">
+          <section aria-labelledby="section-model-title">
+            <div class="toolbar"><h3 id="section-model-title">管段剖视</h3><button type="button" id="reset-section">重置视角</button></div>
+            <canvas id="section-model" aria-label="带切平面和切面云图的可旋转管段剖视"></canvas>
+            <p class="secondary section-help">拖动旋转 · 滚轮缩放 · 右键拖动平移</p>
+          </section>
+          <section aria-labelledby="section-detail-title">
+            <div class="toolbar"><h3 id="section-detail-title">切面放大</h3></div>
+            <div class="section-plot">
+              <canvas id="section-canvas" aria-label="网格单元与切平面相交的二维云图"></canvas>
+              <span id="section-coordinates" aria-hidden="true"></span>
+            </div>
+          </section>
+        </div>
+        <p id="section-source" class="secondary"></p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

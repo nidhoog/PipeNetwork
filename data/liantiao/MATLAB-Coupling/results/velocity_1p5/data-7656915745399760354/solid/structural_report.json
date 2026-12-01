@@ -1,0 +1,46 @@
+{
+  "dll": "E:\\abaqus\\calculix\\guanjie\\ROM-Z0-New\\liantiao\\C++\\bin\\pymor_rom.dll",
+  "abi": 1,
+  "podRank": 100,
+  "predictionSeconds": 0.11685510000097565,
+  "fields": {
+    "displacement": {
+      "records": 31705,
+      "minimum": -0.010645779177580071,
+      "maximum": 0.010621739795550375
+    },
+    "stress": {
+      "records": 167865,
+      "minimum": -38.254701255808584,
+      "maximum": 28.981872067393
+    },
+    "strain": {
+      "records": 167865,
+      "minimum": -0.0002460981196858153,
+      "maximum": 0.00022694713936405366
+    },
+    "von_mises": {
+      "records": 167865,
+      "minimum": 0.24307766465471814,
+      "maximum": 31.596802136890833
+    }
+  },
+  "pressure": {
+    "recordCount": 3700,
+    "inputUnit": "Pa",
+    "inputRangePa": [
+      -6.02066962841695,
+      244.068539915386
+    ],
+    "referencePressureMPa": 10,
+    "outputUnit": "MPa",
+    "outputRangeMPa": [
+      9.999993979330371,
+      10.000244068539915
+    ],
+    "formula": "p_structural_MPa = p_ITHACA_Pa / 1e6 + referencePressureMPa",
+    "dllInputUnit": "PYMOR_MPA",
+    "dllDiagnosticOffset": 0
+  },
+  "status": "success"
+}

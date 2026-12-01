@@ -1,0 +1,2 @@
+pipe_id,case_id,source,regime,length_unit,pressure_unit,stress_unit,inner_radius_m,outer_radius_m,stations,ring_samples
+P-CSV-01,CASE-DEMO-01,synthetic,steady,m,kPa,MPa,0.22,0.26,121,48

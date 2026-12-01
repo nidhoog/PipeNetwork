@@ -1,0 +1,1 @@
+{"recordCount":3700,"inputUnit":"Pa","inputRangePa":[-6.02066962841695,244.068539915386],"referencePressureMPa":10,"outputUnit":"MPa","outputRangeMPa":[9.9999939793303714,10.000244068539915],"formula":"p_structural_MPa = p_ITHACA_Pa / 1e6 + referencePressureMPa","dllInputUnit":"PYMOR_MPA","dllDiagnosticOffset":0}

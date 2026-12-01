@@ -1,0 +1,20 @@
+# Keep recorded source and data hashes stable across platforms.
+examples/*/main.cpp -text
+examples/*/CMakeLists.txt -text
+browser-rom/assets/** -text
+data/liantiao/** -text
+csv-demo/data/** -text
+data/liantiao/SHA256SUMS text eol=lf
+# The network model fingerprint includes these source files.
+browser-rom/network-models.mjs -text
+browser-rom/rom.mjs -text
+web/pipe-layout.js -text
+
+# Large ROM and grid data. Smaller CSVs stay directly browsable in Git.
+browser-rom/assets/**/*.bin filter=lfs diff=lfs merge=lfs -text
+data/liantiao/**/*.inp filter=lfs diff=lfs merge=lfs -text
+data/liantiao/**/fluid_element_map.csv filter=lfs diff=lfs merge=lfs -text
+data/liantiao/**/integration_point_info.csv filter=lfs diff=lfs merge=lfs -text
+data/liantiao/**/fluid_pressure.csv filter=lfs diff=lfs merge=lfs -text
+data/liantiao/**/stress.csv filter=lfs diff=lfs merge=lfs -text
+data/liantiao/**/strain.csv filter=lfs diff=lfs merge=lfs -text

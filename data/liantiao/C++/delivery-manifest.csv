@@ -1,0 +1,31 @@
+﻿path,purpose,source,bytes,sha256
+bin/pymor_rom.dll,已验证的 Windows x64 ABI 1 运行库,cpp-runtime/sdk/windows-x64/bin/pymor_rom.dll,2716651,6faf30841b5de2b55e24b22cc9d6727e456acf82411f08871d451a56aa0ddfba
+lib/pymor_rom.lib,配套 MinGW-w64 导入库,cpp-runtime/sdk/windows-x64/lib/pymor_rom.lib,11576,0b2aaa813e7df39696aaeeb3ae5da1abffbcf8199fefbcf61fdfe80a13b71e98
+include/pymor_rom_c_api.h,公开 C ABI、预测结果及 VTU 导出声明,cpp-runtime/sdk/windows-x64/include/pymor_rom_c_api.h,2461,bcc05e57ee875ec9f0d2ad3b718d3e64d99b91a55efa684d50bf52cc71c7305d
+include/StructuralROM.hpp,原生 C++ 模型、几何和响应类型,cpp-runtime/include/StructuralROM.hpp,1035,d417a28215dfa742598822fad66e5bf1e0113749f92d980fcb82c505f00ca158
+include/PressureReader.hpp,INC 压力读取接口,cpp-runtime/include/PressureReader.hpp,278,8b0faadf8b5edafa353a4318b015a0f71d661b5b8e62cf085da3b7e50c43c123
+include/PressureMapper.hpp,压力映射接口,cpp-runtime/include/PressureMapper.hpp,372,598e50ae105d6091ec0bf7dae3fb5bf7c6fba2e4de0fc5fd1e50eb2f9c008a14
+include/VtuExporter.hpp,原生 VTU 与结果导出接口,cpp-runtime/include/VtuExporter.hpp,229,a191169827db47c321645d473dc6e8e144200facdebf0f52ddc87924f398233a
+src/ModelIO.hpp,内部二进制数组读取声明,cpp-runtime/src/ModelIO.hpp,821,1d7b21d36019c2f643070e554758a1ef7dc77f5284dcdf16f0fd48e4e7afde35
+src/ModelIO.cpp,模型二进制读取及 CRC 校验,cpp-runtime/src/ModelIO.cpp,5878,f84d4b74fd3df26882750cbca55cc042835bdd32604ab5d36b699483a0fd0649
+src/StructuralROM.cpp,100 阶求解和位移、应力、应变、Von Mises 恢复,cpp-runtime/src/StructuralROM.cpp,10075,e9cb39943534f73391ed410f3efdce7e7bda5c52a3b794c4b92afb785ba2345c
+src/PressureReader.cpp,INC 解析与压力单位转换,cpp-runtime/src/PressureReader.cpp,2495,044416774420e82a105bf20e0bbdbe5963c48222a06ea44e876c953798166676
+src/PressureMapper.cpp,按源面键对齐并应用 3700→1824 稀疏映射,cpp-runtime/src/PressureMapper.cpp,2944,a207cd1fbb27ca0de2f911357c5e45100636e57c5d1eda7f259c150303c37ac5
+src/VtuExporter.cpp,原始结构、变形结构及积分点 VTU 写出,cpp-runtime/src/VtuExporter.cpp,6021,262c12399ae934780c00fb7b370ae0800d43ccc441a5a0441ed4a15b32de73e6
+src/ResultExporter.cpp,结果目录、CSV 和 VTU 联合导出,cpp-runtime/src/ResultExporter.cpp,5271,1333f16e5415f84824184656c49f27ee5271ebbd863ae01c85e2d2d82ff3eeed
+src/pymor_rom_c_api.cpp,C ABI 实现与错误处理,cpp-runtime/src/pymor_rom_c_api.cpp,5502,3fbc22100be632996b2326d40c3a3a47b81a45b0633c0f376257b8ac29a508e7
+src/main.cpp,原生预测命令行程序,cpp-runtime/src/main.cpp,2721,3544294d89ddffb5988e1c65344f35e1cf990d379425e865e45f06e6219a0a55
+examples/cpp_api_example.cpp,原生 C++ 求解示例,cpp-runtime/examples/cpp_api_example.cpp,1259,80915bee98d9deeefdc8892586d19ef6224db83d3858a21c62b11c5bcfd99f8d
+examples/dll_api_example.cpp,通过导入库调用已验证 DLL 的 C++ 示例,cpp-runtime/sdk/windows-x64/examples/cpp_api_example.cpp,3330,e539c5a69b9e6974bbaef1dbc72c60153f66a4f988cc531f0d1cbb521920016f
+tests/test_c_api.c,CMake 构建后的 C ABI 测试,cpp-runtime/tests/test_c_api.c,1682,b21f5d68b52858ef989c83d96c6b5e58e752e581b53d8f32c0f6698c92af8b27
+tests/fixtures/wall_U5.inc,3700 面 U5 诊断工况输入（MPa）,cpp-runtime/tests/fixtures/wall_U5.inc,109433,d02eb43e1764400c508ae42c8df58749d0a2fb5580bd1dd63e2315a182047d1e
+CMakeLists.txt,构建源码库、CLI、示例和 CTest,cpp-runtime/CMakeLists.txt,1367,c6e4921a4b27e813d731cd38095c37fa50edfe62e47efeda3050fd001d2d3e82
+models/mesh_data.bin,四面体和楔形网格连接及单元 ID,cpp-runtime/sdk/windows-x64/models/mesh_data.bin,6548508,b0655e27a34785dbdb1483aca7289f76903ac127bacafb1d51a3fd375a87b1f1
+models/pod_basis.bin,93075×100 位移 POD 基,cpp-runtime/sdk/windows-x64/models/pod_basis.bin,74460053,a32464a286aa5f171cd369664b4e1c507d141b6d5bf0f840965fe26f9aa5628b
+models/reduced_model.bin,降阶刚度、压力算子、重力基态与索引,cpp-runtime/sdk/windows-x64/models/reduced_model.bin,3357125,9997db6381796d5aff4823e685cee0b9286b14369347d41efb05fb52f68bb3cd
+models/pressure_mapping.bin,3700 源面键与 1824×3700 CSR 映射,cpp-runtime/sdk/windows-x64/models/pressure_mapping.bin,269523,12186455bf0562e3bf40a3b9e640082bb8ce029e538b208c948e887441f5a48b
+models/stress_recovery.bin,积分点恢复算子、排序、几何与材料参数,cpp-runtime/sdk/windows-x64/models/stress_recovery.bin,116689186,953ccb30a7154a1418e44531cd056781d96beb21a55c8601c1137daaf04e4eb0
+models/model_manifest.json,模型数据形状、格式及原始校验信息,cpp-runtime/sdk/windows-x64/models/model_manifest.json,6850,441d18cd7fd61e424fbd08b7515a717779dec6cfbae31780facdd3d9593030a9
+tests/verify_delivery.py,???? DLL???????????? VTU,,4853,41c932ed0afb90b7a028a00deed8c9e326a8f3893671a76624764dd680f2f933
+README.md,???????????????,,6774,00a256d455a6e859f7d2714029806f8ee4a6f9e1e7a1d9a2b411e7cf728168ee
+delivery-manifest.csv,?????????????????,,,

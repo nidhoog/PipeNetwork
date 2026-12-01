@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pipe / Lab — 管网三维效果</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body data-scope="overview" data-mode="exterior">
+  <header class="header">
+    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27V12a7 7 0 0 1 7-7h15M13 27V15a2 2 0 0 1 2-2h12M3 22h12M22 3v12"/></svg><div><b>PIPE <i>/</i> LAB</b><small>管网三维可视化</small></div></div>
+    <nav class="mode-tabs" aria-label="展示模式"><button data-scope="overview" class="active"><span>管网总览</span></button><button data-mode="exterior"><span>单管外部</span></button><button data-mode="interior"><span>单管内部</span></button><a id="open-real-rom" data-synthetic-only href="http://127.0.0.1:8766/demo/">打开 ROM 管网</a></nav>
+    <div class="header-status" data-synthetic-only><span class="live-dot"></span> VISUAL DEMO <span class="demo-badge">稳态示意数据</span></div>
+    <button type="button" id="rom-calculate-all" data-rom-only disabled>计算全部管段</button>
+  </header>
+
+  <div class="workspace">
+    <aside class="left-panel">
+      <div class="panel-heading"><span>场景控制</span></div>
+      <section class="settings"><div class="overview-hint" data-overview-only data-synthetic-only><b>整体模型 · 流速展示</b><p>粒子显示流向，颜色表示流速</p></div><div class="eyebrow" data-synthetic-only>显示指标</div>
+        <div class="field-group" data-view="overview" data-synthetic-only><div class="field active"><span>流速</span><small>m/s</small></div></div>
+        <div class="field-group" data-view="exterior" data-synthetic-only hidden><div class="field active"><span>等效应力</span><small>MPa</small></div></div>
+        <div class="field-group" data-view="interior" data-synthetic-only hidden><div class="field active"><span>压强（表压）</span><small>kPa</small></div></div>
+        <div class="rom-field-controls" data-rom-only>
+          <details class="rom-field-picker" data-overview-only>
+            <summary class="field active"><span id="rom-display-field">入口流速</span><small id="rom-display-unit">m/s</small></summary>
+            <div class="rom-modes" role="group" aria-label="管网显示量">
+              <button type="button" data-rom-mode="velocity" aria-pressed="true">入口流速</button>
+              <button type="button" data-rom-mode="combined" aria-pressed="false">内外同看</button>
+              <button type="button" data-rom-mode="interior" aria-pressed="false">管内相对压力</button>
+              <button type="button" data-rom-mode="exterior" aria-pressed="false">管外 Von Mises</button>
+            </div>
+          </details>
+          <div class="field active rom-detail-field" data-pipe-only hidden><span id="rom-detail-field"></span><small id="rom-detail-unit"></small></div>
+          <label id="rom-wall-control" for="rom-wall-opening" hidden>
+            管壁开口 <output id="rom-open-value" for="rom-wall-opening">55%</output>
+            <input id="rom-wall-opening" type="range" min="0" max="100" value="55">
+          </label>
+        </div>
+        <button class="toggle-row" data-toggle="labels" role="switch" aria-checked="true"><span>三维标签</span><i class="switch on"></i></button>
+        <div class="sample-controls" data-pipe-only hidden>
+          <button class="toggle-row" data-pipe-only data-toggle="cutaway" role="switch" aria-checked="true" data-for-mode="interior" hidden><span>管壁剖切</span><i class="switch on"></i></button>
+          <div class="deform-setting sample-setting"><label for="sample-location">沿程取样 <output id="sample-value" for="sample-location">50%</output></label><input type="range" id="sample-location" min="0" max="100" value="50" step="1" aria-label="沿管段长度取样位置"></div>
+        </div>
+      </section>
+      <div class="list-heading"><span>管段</span><small id="pipe-count"></small></div>
+      <div id="pipe-list" class="pipe-list" aria-label="管段列表"></div>
+      <div class="left-foot" data-synthetic-only><span class="live-dot"></span><div>合成工业管网<small>程序生成 · 无外部模型</small></div><span class="foot-code">01</span></div>
+    </aside>
+
+    <main class="viewport">
+      <div id="scene"></div><div id="labels" aria-hidden="true"></div>
+      <div class="scene-heading">
+        <span class="eyebrow" data-synthetic-only>PROCESS NETWORK / 01</span>
+        <h1><span id="view-title">管网模型 · 流速</span><span id="view-subtitle">稳态流速示意 · 选择单管查看应力或压强</span></h1>
+      </div>
+      <div class="scene-coordinate">Y ↑<br><span>X ↗ &nbsp; Z ↘</span></div>
+      <div class="mobile-toolbar"><select id="mobile-pipe" aria-label="选择管段"></select><button id="inspect-open" aria-controls="pipe-inspector" aria-expanded="false">管段详情</button></div>
+      <div class="scene-help">左键旋转 <span>·</span> 右键平移 <span>·</span> 滚轮缩放</div>
+      <div class="legend"><div><b id="legend-name">流速</b><span id="legend-unit">m/s</span></div><div class="color-strip"></div><div class="legend-ticks"><span id="legend-min">0</span><span id="legend-mid">3</span><span id="legend-max">6</span></div></div>
+      <div id="rom-companion-legend" class="legend rom-companion-legend" data-rom-only hidden aria-label="管壁等效应力色标">
+        <div><b>管壁 Von Mises</b><span>MPa</span></div><div class="color-strip"></div>
+        <div class="legend-ticks"><span></span><span></span><span></span></div>
+      </div>
+      <div class="view-tools" aria-label="视图工具"><button data-action="focus" title="聚焦选中管段" aria-label="聚焦选中管段">◎</button><button data-action="view" data-value="top">俯视</button><button data-action="view" data-value="front">正视</button><button data-action="reset" title="恢复全景">全景 ↗</button></div>
+    </main>
+
+    <aside class="right-panel" id="pipe-inspector" aria-label="管段详情">
+      <div class="panel-heading"><span>管段详情</span><button id="inspect-close" aria-label="关闭管段详情">×</button></div>
+      <div class="selected-heading"><span id="selected-id">P-01</span><h2 id="selected-name">主供水管</h2><p id="selected-spec">DN 680 <i>·</i> 工艺管线</p></div>
+      <form id="rom-case-form" class="rom-case-form" aria-label="当前管段工况" data-rom-only>
+        <label>入口流速 <small>m/s</small><input id="rom-case-velocity" name="velocity_m_s" type="number" min="1" max="5" step="any" required disabled></label>
+        <label>工作基准压力 <small>MPa</small><input id="rom-case-pressure" name="reference_pressure_mpa" type="number" step="any" required disabled></label>
+        <button type="submit" id="rom-calculate-pipe" disabled>计算此管</button>
+        <p id="rom-case-status" role="status" hidden></p>
+      </form>
+      <div class="overview-summary" data-overview-only data-synthetic-only><div class="overview-speed"><span>平均流速</span><strong id="overview-velocity">—</strong><small>m/s</small></div><button id="inspect-pipe" class="inspect-pipe">查看此管稳态结果 →</button><p>整体模型展示稳态流速示意。<br>单管外部看应力，内部看压强。</p></div>
+      <div class="overview-summary" data-overview-only data-rom-only><div class="overview-speed"><span id="rom-overview-label">入口流速</span><strong id="rom-overview-value">—</strong><small id="rom-overview-unit">m/s</small></div><button id="rom-inspect-pipe" class="inspect-pipe">查看此管结果 →</button><p id="rom-overview-status"></p></div>
+      <details class="rom-summary rom-extra" data-rom-only>
+        <summary>完整结果与下载</summary>
+        <nav class="rom-links" aria-label="完整单管工况">
+          <a data-rom-link="interior" href="/?pipe=P-01&amp;view=interior">管内流体</a>
+          <a data-rom-link="exterior" href="/?pipe=P-01&amp;view=exterior">管外结构</a>
+          <a data-rom-link="section" href="/?pipe=P-01&amp;view=section">切面</a>
+        </nav>
+        <h3>当前显示工况</h3>
+        <dl class="rom-metrics">
+          <div><dt>入口流速</dt><dd><b id="rom-velocity">—</b> <small>m/s</small></dd></div>
+          <div><dt>工作基准压力</dt><dd><b id="rom-reference-pressure">—</b> <small>MPa</small></dd></div>
+        </dl>
+        <h3>ROM 结果</h3>
+        <p id="rom-selected-status" class="rom-training-note" hidden></p>
+        <dl class="rom-metrics">
+          <div><dt>相对压力最小值</dt><dd><b id="rom-pressure-min">—</b> <small>Pa</small></dd></div>
+          <div><dt>相对压力最大值</dt><dd><b id="rom-pressure-max">—</b> <small>Pa</small></dd></div>
+          <div><dt>峰值 Von Mises</dt><dd><b id="rom-von-mises">—</b> <small>MPa</small></dd></div>
+          <div><dt>最大位移</dt><dd><b id="rom-displacement">—</b> <small>mm</small></dd></div>
+        </dl>
+        <p id="rom-training-note" class="rom-training-note" hidden></p>
+      </details>
+      <div class="primary-metric" data-pipe-only><div class="eyebrow" id="primary-name">等效应力</div><strong id="primary-value">—</strong><span id="primary-unit">MPa</span><p id="rom-sampling-status" data-rom-only></p><div class="metric-rule"></div></div>
+      <div class="metrics-grid" data-synthetic-only data-view="exterior" hidden><div><span>沿程最大应力</span><b id="metric-stress-max">—</b><small>MPa</small></div><div><span>沿程最小应力</span><b id="metric-stress-min">—</b><small>MPa</small></div><div><span>取样应力</span><b id="metric-stress">—</b><small>MPa</small></div><div><span>管段长度</span><b id="metric-length">—</b><small>m</small></div></div>
+      <div class="pressure-summary" data-synthetic-only data-view="interior" hidden><div><span>入口压强</span><b id="metric-pin">—</b><small>kPa</small></div><div><span>出口压强</span><b id="metric-pout">—</b><small>kPa</small></div><div><span>压降</span><b id="metric-dp">—</b><small>kPa</small></div><div><span>取样压强</span><b id="metric-pressure">—</b><small>kPa</small></div></div>
+      <dl class="metrics-grid rom-profile" data-pipe-only data-rom-only hidden>
+        <div><dt id="rom-profile-first-label"></dt><dd id="rom-profile-first">—</dd></div>
+        <div><dt id="rom-profile-second-label"></dt><dd id="rom-profile-second">—</dd></div>
+        <div><dt id="rom-profile-third-label"></dt><dd id="rom-profile-third">—</dd></div>
+        <div><dt>管段长度</dt><dd id="rom-profile-length">—</dd></div>
+      </dl>
+      <section class="chart-section" data-pipe-only><div class="chart-heading"><span id="result-chart-title">沿程应力</span><small id="result-chart-units">MPa / s/L</small></div><svg id="result-chart" class="chart" viewBox="0 0 240 76" role="img" aria-label="选中管段沿程稳态结果分布图"><defs><linearGradient id="result-fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#59d7c8" stop-opacity=".2"/><stop offset="1" stop-color="#59d7c8" stop-opacity="0"/></linearGradient></defs><path d="M0 20H240M0 45H240M0 70H240" class="chart-grid"/><path id="result-area" fill="url(#result-fill)"/><path id="result-line" class="chart-line pressure"/><circle id="result-dot" r="3" fill="#64e9d1"/></svg><div class="chart-axis"><span>入口</span><span>出口</span></div></section>
+      <div class="data-note" data-synthetic-only data-pipe-only><b>稳态视觉效果演示</b><p>云图为固定的合成稳态结果。<br>沿程取样只改变观察位置。</p></div>
+    </aside>
+  </div>
+
+  <footer class="steady-footer"><div class="steady-badge" data-synthetic-only><span class="live-dot"></span>STEADY STATE <span>/ 稳态结果</span></div><span id="scope-status" data-synthetic-only>整体模型 · 选择管段查看结果</span><div class="flow-controls" data-flow-only data-synthetic-only hidden><button id="play-button" class="play-button" aria-label="暂停流向示意">Ⅱ</button><span class="flow-note">粒子仅示意流向</span><label class="speed-label"><select id="speed" aria-label="流向粒子速度"><option value="0.5">0.5×</option><option value="1" selected>1.0×</option><option value="2">2.0×</option></select></label></div><p id="rom-network-status" class="rom-network-status" role="status" hidden></p><div class="flow-controls rom-flow-controls" data-rom-only hidden><button type="button" id="rom-flow-play" class="play-button" aria-label="暂停流向示意">Ⅱ</button><span class="flow-note" id="rom-flow-note">粒子示意流向</span></div><button id="auto-rotate" class="rotate-button" aria-pressed="false">↻ 自动环绕</button></footer>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

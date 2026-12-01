@@ -1,0 +1,18 @@
+{
+  "status": "runtime-unavailable",
+  "velocity": 3.5,
+  "incPath": "",
+  "mappedPressurePath": "",
+  "sourceMeshCount": 945,
+  "targetMeshCount": 3700,
+  "mappingTime": 0.0,
+  "errorMessage": "Native preCICE 3 Python runtime unavailable in F:\\ruanjian\\Python312\\python.exe. A compatible core, pyprecice binding and NumPy are required. Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\nRuntimeError: Python modules missing: precice, numpy",
+  "participantsStarted": [],
+  "participantExitCodes": {},
+  "couplingCompleted": false,
+  "pressureUnit": "Pa",
+  "coordinateUnit": "m",
+  "history": {
+    "compared": false
+  }
+}

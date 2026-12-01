@@ -1,0 +1,281 @@
+{
+  "version": 1,
+  "encoding": "little-endian IEEE-754 float64 or signed int64; C-order",
+  "inputs_sha256": {
+    "training-preparation\\pymor-training-v2\\pod-basis.npy": "cdbb5dd217d3c532bad44f64a22dc8778e9019d5245d79ff39310f0328149985",
+    "training-preparation\\pymor-training-v2\\reduced-model.npz": "f94fd5d98ab656d959c3a54b1bdc165a5bc672785a9f5a481ac0a0898ab631d2",
+    "training-preparation\\pymor-training-v2\\stress-recovery-data.npz": "d0294d3d7e67242f658e8df84627b08ae0ba888000350de1df1adab91c7b6fd2",
+    "ITHACA-FV\\pressure-mapping-final\\pressure-mapping-matrix.npz": "2ccb2243912761a2e0e50cb829a7e934aeac49a9da2ce043cef4a98c188cceca",
+    "ITHACA-FV\\pressure-mapping-final\\mapping-metadata.json": "448795d25773ddc50673f1406efd37902d11abaac6f8a4339e284f88e303a2cf",
+    "full-order-baseline\\baseline.inp": "3435fef8fbe354052cbb850caad8981927cc2ad60ba3898fb0b19b343849d291"
+  },
+  "files": {
+    "pod_basis.bin": {
+      "sha256": "a32464a286aa5f171cd369664b4e1c507d141b6d5bf0f840965fe26f9aa5628b",
+      "arrays": {
+        "basis": {
+          "shape": [
+            93075,
+            100
+          ],
+          "dtype": "<f8",
+          "crc32": "36225703"
+        }
+      }
+    },
+    "reduced_model.bin": {
+      "sha256": "9997db6381796d5aff4823e685cee0b9286b14369347d41efb05fb52f68bb3cd",
+      "arrays": {
+        "Kr": {
+          "shape": [
+            100,
+            100
+          ],
+          "dtype": "<f8",
+          "crc32": "22261509"
+        },
+        "Br": {
+          "shape": [
+            100,
+            1824
+          ],
+          "dtype": "<f8",
+          "crc32": "3c4164d5"
+        },
+        "gravity_displacement_mm": {
+          "shape": [
+            31705,
+            3
+          ],
+          "dtype": "<f8",
+          "crc32": "e1f8937c"
+        },
+        "free_full_indices": {
+          "shape": [
+            93075
+          ],
+          "dtype": "<i8",
+          "crc32": "0e1fdd2f"
+        },
+        "node_ids": {
+          "shape": [
+            31705
+          ],
+          "dtype": "<i8",
+          "crc32": "7aea3258"
+        },
+        "pressure_face_ids": {
+          "shape": [
+            1824
+          ],
+          "dtype": "<i8",
+          "crc32": "4469adab"
+        },
+        "reference_pressure_mpa": {
+          "shape": [
+            1824
+          ],
+          "dtype": "<f8",
+          "crc32": "8dfc2840"
+        },
+        "training_pressure_min_mpa": {
+          "shape": [
+            1824
+          ],
+          "dtype": "<f8",
+          "crc32": "4357da92"
+        },
+        "training_pressure_max_mpa": {
+          "shape": [
+            1824
+          ],
+          "dtype": "<f8",
+          "crc32": "17c899f7"
+        }
+      }
+    },
+    "stress_recovery.bin": {
+      "sha256": "953ccb30a7154a1418e44531cd056781d96beb21a55c8601c1137daaf04e4eb0",
+      "arrays": {
+        "block_0_node_rows": {
+          "shape": [
+            154011,
+            4
+          ],
+          "dtype": "<i8",
+          "crc32": "90adf423"
+        },
+        "block_0_engineering_operator": {
+          "shape": [
+            154011,
+            6,
+            4,
+            3
+          ],
+          "dtype": "<f8",
+          "crc32": "afca710f"
+        },
+        "block_1_node_rows": {
+          "shape": [
+            6927,
+            6
+          ],
+          "dtype": "<i8",
+          "crc32": "70618d55"
+        },
+        "block_1_engineering_operator": {
+          "shape": [
+            6927,
+            6,
+            6,
+            3
+          ],
+          "dtype": "<f8",
+          "crc32": "0651f949"
+        },
+        "block_2_node_rows": {
+          "shape": [
+            6927,
+            6
+          ],
+          "dtype": "<i8",
+          "crc32": "70618d55"
+        },
+        "block_2_engineering_operator": {
+          "shape": [
+            6927,
+            6,
+            6,
+            3
+          ],
+          "dtype": "<f8",
+          "crc32": "4556a828"
+        },
+        "point_sort_order": {
+          "shape": [
+            167865
+          ],
+          "dtype": "<i8",
+          "crc32": "22455bed"
+        },
+        "ip_keys": {
+          "shape": [
+            167865,
+            3
+          ],
+          "dtype": "<i8",
+          "crc32": "668b646e"
+        },
+        "ip_xyz_mm": {
+          "shape": [
+            167865,
+            3
+          ],
+          "dtype": "<f8",
+          "crc32": "5467ab99"
+        },
+        "node_ids": {
+          "shape": [
+            31705
+          ],
+          "dtype": "<i8",
+          "crc32": "7aea3258"
+        },
+        "node_xyz_mm": {
+          "shape": [
+            31705,
+            3
+          ],
+          "dtype": "<f8",
+          "crc32": "ee943e92"
+        },
+        "young_mpa": {
+          "shape": [],
+          "dtype": "<f8",
+          "crc32": "7c714d1f"
+        },
+        "poisson": {
+          "shape": [],
+          "dtype": "<f8",
+          "crc32": "dc69d776"
+        }
+      }
+    },
+    "pressure_mapping.bin": {
+      "sha256": "12186455bf0562e3bf40a3b9e640082bb8ce029e538b208c948e887441f5a48b",
+      "arrays": {
+        "source_keys": {
+          "shape": [
+            3700,
+            2
+          ],
+          "dtype": "<i8",
+          "crc32": "04ab7121"
+        },
+        "indptr": {
+          "shape": [
+            1825
+          ],
+          "dtype": "<i8",
+          "crc32": "30af1af9"
+        },
+        "indices": {
+          "shape": [
+            12220
+          ],
+          "dtype": "<i8",
+          "crc32": "ebada680"
+        },
+        "weights": {
+          "shape": [
+            12220
+          ],
+          "dtype": "<f8",
+          "crc32": "d5f279cb"
+        },
+        "matrix_shape": {
+          "shape": [
+            2
+          ],
+          "dtype": "<i8",
+          "crc32": "18a0db05"
+        }
+      }
+    },
+    "mesh_data.bin": {
+      "sha256": "b0655e27a34785dbdb1483aca7289f76903ac127bacafb1d51a3fd375a87b1f1",
+      "arrays": {
+        "tetra": {
+          "shape": [
+            154011,
+            4
+          ],
+          "dtype": "<i8",
+          "crc32": "90adf423"
+        },
+        "wedge": {
+          "shape": [
+            6927,
+            6
+          ],
+          "dtype": "<i8",
+          "crc32": "e7554ce5"
+        },
+        "tetra_ids": {
+          "shape": [
+            154011
+          ],
+          "dtype": "<i8",
+          "crc32": "4b3c1327"
+        },
+        "wedge_ids": {
+          "shape": [
+            6927
+          ],
+          "dtype": "<i8",
+          "crc32": "2c8d73c5"
+        }
+      }
+    }
+  }
+}
